@@ -1,0 +1,26 @@
+{
+  "name": "IE Career Lab · Life OS",
+  "short_name": "IE Lab",
+  "description": "Life OS 2027–2028, Time Tracker 4,000 Weeks, เรียนรู้ IE และเตรียมสมัครงาน",
+  "lang": "th",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F8FA",
+  "theme_color": "#647A91",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

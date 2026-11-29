@@ -1,0 +1,54 @@
+# IE Career Lab · Life OS (v2.0.0)
+
+แอปเดียวรวม: Life OS 2027–2028 (Vision Board, เป้าหมาย, Planner, นิสัย, Reflection, แผนออกกำลังกาย), Time Tracker แบบ 4,000 Weeks (จับเวลา, Time Blocks, Where did my hours go?, Year in Review), เรียนรู้ IE / PLC / Automotive / Compressor / ภาษาญี่ปุ่นและอังกฤษ, ฝึกสัมภาษณ์, Resume & ATS, Portfolio 4 โปรเจกต์
+
+หน้า 4,000 Weeks เดิมอยู่ที่ `legacy/` ข้อมูลเดิม (localStorage `four_thousand_weeks_dashboard_v1`) ถูกรวมเข้าแอปใหม่อัตโนมัติและไม่ถูกลบ
+
+เว็บแอป (PWA) สำหรับนักศึกษา Industrial Engineering ที่กำลังฝึกงาน: บันทึกความรู้รายวัน, แผนอ่าน 15 นาที, Spaced Repetition, แบบทดสอบ, หลักสูตร IE / PLC / Automotive (APQP, PPAP, FMEA) / Compressor & HVAC, ศูนย์ฝึกสัมภาษณ์และประเมินความมั่นใจ, Personal KPI และ Backup JSON
+
+ทำงานได้เองทั้งหมดในเบราว์เซอร์ ไม่ต้องใช้ Claude ไม่มี Backend ไม่มี API Key
+
+## โครงสร้าง
+```
+index.html          จุดเริ่มต้นของแอป
+manifest.json       ข้อมูลสำหรับติดตั้งลงหน้าจอโฮม
+service-worker.js   แคชไฟล์แอปเพื่อใช้ออฟไลน์ (ไม่แคชข้อมูลผู้ใช้)
+css/style.css
+js/content-*.js     เนื้อหาหลักสูตรและคำถาม (แก้/เพิ่มบทเรียนได้ที่นี่)
+js/store.js         ระบบเก็บข้อมูล IndexedDB + localStorage สำรอง
+js/app-*.js         หน้าจอและตรรกะของแอป
+js/plc-lab.js       ตัวจำลอง Ladder
+js/life-*.js        Life OS, Time Tracker, Analytics, ย้ายข้อมูล 4,000 Weeks
+js/career-resume.js Resume & ATS
+js/portfolio.js     Portfolio + เครื่องมือ Line Balancing / OEE
+js/nav.js           เมนูย่อย
+legacy/index.html   4,000 Weeks เวอร์ชันเดิม
+icons/
+```
+
+## Deploy บน GitHub Pages
+1. สร้าง Repository ใหม่บน GitHub (เช่น `ie-career-lab`) แบบ Public
+2. อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ไว้ที่ root ของ Repository (Add file → Upload files)
+3. Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save
+4. รอ 1–2 นาที เปิด `https://<username>.github.io/ie-career-lab/`
+แอปใช้ Relative Path ทั้งหมด จึงทำงานได้ทั้งที่ root domain และใน sub-folder
+ห้ามอัปโหลดไฟล์ Backup JSON ของคุณขึ้น Repository (ข้อมูลส่วนตัว)
+
+## ติดตั้งบน iPhone
+Safari → เปิดลิงก์ → ปุ่มแชร์ → "เพิ่มไปยังหน้าจอโฮม" → เปิดจากไอคอน
+(Android: Chrome → ⋮ → ติดตั้งแอป)
+
+## ข้อมูลและการย้ายเครื่อง
+- ข้อมูลอยู่ใน IndexedDB ของเบราว์เซอร์นั้น บันทึกอัตโนมัติ ไม่ Sync ข้ามอุปกรณ์
+- ย้ายข้อมูล: เมนู → ข้อมูลและสำรอง → ดาวน์โหลด JSON → ที่เครื่องใหม่ Import → Merge หรือ Replace All
+- ไฟล์ Backup เก็บ `schema` ไว้ เวอร์ชันใหม่จะ migrate ข้อมูลเก่าให้อัตโนมัติ (`Store.migrate` ใน js/store.js)
+- ข้อมูลใน Claude Artifact และในเว็บ GitHub Pages แยกกันคนละที่ ใช้ Export/Import ย้าย
+
+## อัปเดตแอปโดยข้อมูลไม่หาย
+แก้ไฟล์ → เปลี่ยนเลข `V` ใน build.py (หรือ `VERSION` ใน service-worker.js และ `?v=` ใน index.html) → อัปโหลดทับ
+ผู้ใช้จะเห็นแถบ "มีเวอร์ชันใหม่" กดอัปเดตแล้วรีโหลด ข้อมูลใน IndexedDB ไม่ถูกแตะ
+
+## AI (ไม่บังคับ)
+ฟังก์ชันหลักไม่ใช้ AI การตรวจคำตอบแบบพิมพ์และคะแนนสัมภาษณ์ใช้กฎในเครื่อง (คำสำคัญ, โครง STAR, ตัวเลข, เหตุผล) และระบุชัดว่าเป็นการประเมินเบื้องต้น
+ปุ่ม "คัดลอกให้ AI ตรวจ" สร้าง Prompt ให้วางใน Claude หรือ AI อื่นเอง ไม่ต้องเก็บ API Key ในแอป
+ถ้าต้องการ Cloud Sync ในอนาคต แนะนำ Supabase (Auth + Row Level Security) ใช้เฉพาะ anon key ฝั่งหน้าเว็บ ห้ามใส่ service role key

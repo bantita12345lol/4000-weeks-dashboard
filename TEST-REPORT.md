@@ -1,0 +1,21 @@
+# Test Report: IE Career Lab v2.0.0 (2026-11-29)
+
+ทดสอบอัตโนมัติด้วย Playwright + Chromium บนเซิร์ฟเวอร์ local (ยังไม่ได้ทดสอบบนเครื่องมือถือจริง)
+
+| # | รายการ | ผล |
+|---|---|---|
+| 1 | เปิด 50 หน้า ที่ความกว้าง 320 / 375 / 390 / 430 / 768 / 1024 / 1440 px ไม่มี horizontal overflow | PASS |
+| 2 | ทุกหน้าไม่มี JavaScript error | PASS |
+| 3 | ย้ายข้อมูลจาก localStorage 4,000 Weeks เดิม (รวมรายการข้ามเที่ยงคืน = 2 ชม.) และไม่ลบ key เดิม | PASS |
+| 4 | ปีอธิกสุรทิน 8,784 ชม. / ปีปกติ 8,760 ชม. | PASS |
+| 5 | Timer: Start (Quick Start), Pause ไม่นับเวลา, Resume, Stop & Save สร้างรายการตามช่วงที่เดินจริง | PASS |
+| 6 | Timer เดินต่อหลัง Refresh และแสดงชิปตัวจับเวลา | PASS |
+| 7 | บันทึกเวลาเองข้ามเที่ยงคืน 22:30–06:30 = 8 ชม. | PASS |
+| 8 | ข้อมูลยังอยู่หลัง Refresh (IndexedDB) | PASS |
+| 9 | Line Balancing: Takt 45 วินาที, Line Efficiency 84.8% และติดป้ายข้อมูลจำลอง | PASS |
+| 10 | ATS: แสดงข้อความ "ไม่ใช่คะแนนจากระบบ ATS จริง" และนับคำสำคัญตรง/ขาดถูกต้อง | PASS |
+| 11 | Export รวม collection ใหม่ (time, resume ฯลฯ) schema 3 | PASS |
+| 12 | ฟังก์ชัน v1 (บันทึกความรู้, ถังขยะ, Import Merge/Replace, Quiz, PLC Lab) | PASS ใน v1 ยังไม่ได้ทดสอบซ้ำทุกข้อใน v2 (หน้าเปิดได้ไม่มี error) |
+| 13 | iPhone Safari / Android Chrome เครื่องจริง, เพิ่มลง Home Screen | NOT TESTED |
+| 14 | Offline หลังโหลดครั้งแรก | NOT TESTED ใน v2 (Service Worker แคชเฉพาะไฟล์แอป ไม่แคชข้อมูลผู้ใช้) |
+| 15 | GitHub Pages ออนไลน์จริง | NOT TESTED จากเครื่องนี้ (เครือข่ายไม่อนุญาตให้เปิด github.io) |
