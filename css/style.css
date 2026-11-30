@@ -462,3 +462,14 @@ div.crow { grid-template-columns: 1fr auto; cursor: default; }
 .chkpts summary { margin-top: 8px; }
 .aiw.now { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 .aicard { margin-bottom: 0; width: 100%; }
+/* IE map */
+.iesub { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 10px 0; background: var(--surface); min-width: 0; }
+.iesub.now { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.iesub h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.iesub .card-h { gap: 8px; align-items: flex-start; }
+.iesub .pill { flex: none; }
+.iel b, .iel small { overflow-wrap: anywhere; }
+.iebars { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+.iebars li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; }
+.iebars li span { font-size: .875rem; min-width: 0; overflow-wrap: anywhere; }
+.iebars li .pbar { grid-column: 1 / -1; }
