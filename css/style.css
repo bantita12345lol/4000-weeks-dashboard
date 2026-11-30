@@ -445,3 +445,20 @@ div.crow { grid-template-columns: 1fr auto; cursor: default; }
   body.printing #printResume { display: block; white-space: pre-wrap; font: 10.5pt/1.4 Arial, sans-serif; color: #000; }
   body.printing::before { display: none; }
 }
+
+/* learning loop + AI weekly */
+.loopbar .card-h { margin-bottom: 2px; }
+.lvnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+@media (min-width: 640px) { .lvnav { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.lvnav button { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 6px 4px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-width: 0; }
+.lvnav button b { font-size: .8rem; } .lvnav button small { font-size: .66rem; color: var(--muted); line-height: 1.2; }
+.lvnav button.ok { background: var(--good-soft); border-color: transparent; } .lvnav button.ok b { color: var(--good); }
+.lvnav button.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.guide { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; margin: 6px 0; }
+.guide small { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; } .guide b { overflow-wrap: anywhere; }
+.fcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.fcard { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; min-height: 84px; padding: 10px; cursor: pointer; text-align: center; display: flex; align-items: center; justify-content: center; font-size: .875rem; overflow-wrap: anywhere; min-width: 0; }
+.fcard .b { display: none; color: var(--accent); font-size: .8rem; white-space: pre-wrap; } .fcard.flip .f { display: none; } .fcard.flip .b { display: block; } .fcard.flip { background: var(--accent-soft); }
+.chkpts summary { margin-top: 8px; }
+.aiw.now { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.aicard { margin-bottom: 0; width: 100%; }

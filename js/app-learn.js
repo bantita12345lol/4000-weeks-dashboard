@@ -410,7 +410,7 @@
     C.lessons.filter((l) => l.track === id).forEach((l) => {
       const p = d.lessons[l.id]; const st = p && p.status === 'learned' ? 'learned' : p && p.status === 'started' ? 'started' : '';
       const acc = A.accuracy((x) => x.src === 'lesson' && x.ref === l.id);
-      h += '<li class="' + st + '"><button class="li" data-go="lesson-' + l.id + '"><b>' + esc(l.title) + '</b><small>' + l.min + ' นาที · ' + l.q.length + ' คำถาม' + (st === 'learned' ? ' · เรียนแล้ว' : st === 'started' ? ' · กำลังเรียน' : '') + (acc != null ? ' · ตอบถูก ' + pct(acc) : '') + '</small></button></li>';
+      h += '<li class="' + st + '"><button class="li" data-go="lesson-' + l.id + '"><b>' + esc(l.title) + '</b><small>' + l.min + ' นาที · ' + l.q.length + ' คำถาม' + (st === 'learned' ? ' · เรียนแล้ว' : st === 'started' ? ' · กำลังเรียน' : '') + (acc != null ? ' · ตอบถูก ' + pct(acc) : '') + (A.loopCount ? ' · Learning Loop ' + A.loopCount(l.id) + '/6' : '') + '</small></button></li>';
     });
     return h + '</ol>';
   };

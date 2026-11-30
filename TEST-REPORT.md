@@ -1,4 +1,4 @@
-# Test Report: IE Career Lab v2.0.0 (2026-11-29)
+# Test Report: IE Career Lab v2.1.0 (2026-11-30)
 
 ทดสอบอัตโนมัติด้วย Playwright + Chromium บนเซิร์ฟเวอร์ local (ยังไม่ได้ทดสอบบนเครื่องมือถือจริง)
 
@@ -19,3 +19,7 @@
 | 13 | iPhone Safari / Android Chrome เครื่องจริง, เพิ่มลง Home Screen | NOT TESTED |
 | 14 | Offline หลังโหลดครั้งแรก | NOT TESTED ใน v2 (Service Worker แคชเฉพาะไฟล์แอป ไม่แคชข้อมูลผู้ใช้) |
 | 15 | GitHub Pages ออนไลน์จริง | NOT TESTED จากเครื่องนี้ (เครือข่ายไม่อนุญาตให้เปิด github.io) |
+| 16 | v2.1 Learning Loop: Read → Recall (flashcard, ติ๊กประเมินตนเอง, quiz) → Explain → Practice → Simulate → Reflect บันทึกครบ 6/6 และอยู่หลัง Refresh | PASS |
+| 17 | ผ่าน Recall แล้วระบบนัดทบทวนแบบเว้นระยะอัตโนมัติ | PASS |
+| 18 | หน้า AI สัปดาห์นี้: สัปดาห์ 1/52 และนับบทที่เรียนแล้ว, รายการบทแสดง Loop x/6 | PASS |
+| 19 | ทุกระดับของ Learning Loop ไม่ล้นจอที่ 320 px และหน้า AI ใหม่ไม่ล้นจอที่ 320–1440 px | PASS |
