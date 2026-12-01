@@ -90,6 +90,7 @@
     catch (e) { console.error(e); view.innerHTML = '<div class="card"><h2>หน้านี้แสดงผลไม่ได้</h2><p class="muted">' + esc(e.message) + '</p><button class="btn" data-go="today">กลับหน้าวันนี้</button></div>'; }
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === (A.navOf[name] || name)));
     if (A.after[name]) A.after[name](arg);
+    const sn = view.querySelector('.subnav'); const on = sn && sn.querySelector('.on'); if (on) sn.scrollLeft = Math.max(0, on.offsetLeft - sn.offsetLeft - (sn.clientWidth - on.offsetWidth) / 2);
     if (!A._keepScroll) window.scrollTo(0, 0);
     A._keepScroll = false;
   };
