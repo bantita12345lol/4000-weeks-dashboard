@@ -480,3 +480,13 @@ code.dsyn { display: block; font-size: .8rem; overflow-wrap: anywhere; color: va
 .daxfn .card-h { gap: 8px; }
 .daxcat summary { font-weight: 600; padding: 8px 0; cursor: pointer; }
 #dax-q { width: 100%; margin: 6px 0; }
+/* Power BI step by step */
+.plsec > summary, .plgrp > summary { cursor: pointer; font-weight: 600; }
+.plgrp { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 8px 0; background: var(--surface); }
+.plgrp[open] > summary { margin-bottom: 6px; }
+.pl-road { padding-left: 20px; margin: 4px 0 8px; }
+.pl-road li, .plhow ol li { margin: 3px 0; }
+.plhow ol { padding-left: 20px; margin: 4px 0; }
+.plcode { display: inline-block; min-width: 2.2em; text-align: center; background: var(--accent); color: var(--accent-ink); border-radius: 6px; padding: 0 6px; font-family: var(--f-mono); font-size: .8rem; margin-right: 4px; }
+.plsec h3 { font-size: 1rem; margin: 14px 0 6px; }
+.plsec .tbl table th, .plsec .tbl table td { vertical-align: top; text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); min-width: 90px; }
