@@ -473,3 +473,10 @@ div.crow { grid-template-columns: 1fr auto; cursor: default; }
 .iebars li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; }
 .iebars li span { font-size: .875rem; min-width: 0; overflow-wrap: anywhere; }
 .iebars li .pbar { grid-column: 1 / -1; }
+/* Power BI */
+pre.dax { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; background: var(--surface2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: .8rem; max-width: 100%; margin: 6px 0; }
+code.dsyn { display: block; font-size: .8rem; overflow-wrap: anywhere; color: var(--muted); }
+.daxfn { border-top: 1px solid var(--line); padding: 8px 0; min-width: 0; }
+.daxfn .card-h { gap: 8px; }
+.daxcat summary { font-weight: 600; padding: 8px 0; cursor: pointer; }
+#dax-q { width: 100%; margin: 6px 0; }

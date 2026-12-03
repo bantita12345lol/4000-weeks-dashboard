@@ -1,8 +1,8 @@
-# IE Career Lab · Life OS (v2.4.0)
+# IE Career Lab · Life OS (v2.5.0)
 
 แอปเดียวรวม: Life OS 2027–2028 (Vision Board, เป้าหมาย, Planner, นิสัย, Reflection, แผนออกกำลังกาย), Time Tracker แบบ 4,000 Weeks (จับเวลา, Time Blocks, Where did my hours go?, Year in Review), เรียนรู้ IE / PLC / Automotive / Compressor / ภาษาญี่ปุ่นและอังกฤษ, ฝึกสัมภาษณ์, Resume & ATS, Portfolio 4 โปรเจกต์
 
-ทุกบทเรียนใช้ Learning Loop (Read → Recall → Explain → Practice → Simulate → Reflect) มีแผน AI Engineering 52 สัปดาห์ (`#aiweek`) และแผนที่การเรียนรู้ Industrial & Manufacturing Engineering 00–08 จำนวน 40 หัวข้อ สัปดาห์ละ 1 หัวข้อ (`#iemap`) และสายเปลี่ยนงาน IE → Financial Risk Analyst 48 สัปดาห์ (`#frm`) และฝึกใช้ Claude 28 วัน วันละ 15 นาที (`#claude28`)
+ทุกบทเรียนใช้ Learning Loop (Read → Recall → Explain → Practice → Simulate → Reflect) มีแผน AI Engineering 52 สัปดาห์ (`#aiweek`) และแผนที่การเรียนรู้ Industrial & Manufacturing Engineering 00–08 จำนวน 40 หัวข้อ สัปดาห์ละ 1 หัวข้อ (`#iemap`) และสายเปลี่ยนงาน IE → Financial Risk Analyst 48 สัปดาห์ (`#frm`) และฝึกใช้ Claude 28 วัน วันละ 15 นาที (`#claude28`) และ Power BI: Dashboard, Data modeling, DAX พร้อมคลัง DAX (`#pbi`)
 
 หน้า 4,000 Weeks เดิมอยู่ที่ `legacy/` ข้อมูลเดิม (localStorage `four_thousand_weeks_dashboard_v1`) ถูกรวมเข้าแอปใหม่อัตโนมัติและไม่ถูกลบ
 
@@ -27,6 +27,7 @@ js/ai-week.js       แผน AI Engineering 52 สัปดาห์
 js/ie-map.js        แผนที่ IE & Manufacturing 00–08
 js/frm-week.js      แผน Financial Risk Analyst 48 สัปดาห์
 js/claude28.js      ฝึกใช้ Claude 28 วัน
+js/pbi.js           Power BI + คลัง DAX
 js/nav.js           เมนูย่อย
 legacy/index.html   4,000 Weeks เวอร์ชันเดิม
 icons/
