@@ -29,10 +29,14 @@
         return '<li><div><b>' + esc(t) + '</b>' + (r.evidence ? '<small>หลักฐาน: ' + (/^https?:/.test(r.evidence) ? '<a href="' + esc(r.evidence) + '" target="_blank" rel="noopener">' + esc(trunc(r.evidence, 40)) + '</a>' : esc(trunc(r.evidence, 60))) + '</small>' : '') + '</div><button class="btn sm ' + s[2] + '" data-act="rdyEdit" data-k="' + k + '" data-t="' + esc(t) + '">' + s[1] + '</button></li>';
       }).join('') + '</ul></section>';
     });
-    h += '<section class="card"><h2>ที่เกี่ยวข้อง</h2><div class="row wrap"><button class="btn" data-go="jobs">Job Tracker</button><button class="btn" data-go="resume">Resume & ATS</button><button class="btn" data-go="projects">Projects</button><button class="btn" data-go="interview">ฝึกสัมภาษณ์</button></div></section>';
+    const SU = ['นับหน่วยกิตคณิต/สถิติจาก Transcript', 'ทดสอบ SQL (วัดพื้นฐาน)', 'ทดสอบ Python', 'ทดสอบ Excel และ Power BI', 'สร้าง GitHub account / repo', 'Resume สาย Data', 'Resume สาย Engineering', 'ตรวจคุณสมบัติ กฟผ.', 'ตาราง Master Program Comparison', 'วัดระดับภาษาอังกฤษ (Baseline)'];
+    const su = D().readiness.setup || {};
+    h += '<section class="card"><div class="card-h"><h2>เตรียมก่อนเริ่ม (Pre-week-1)</h2><span class="pill">' + SU.filter((_, i) => su[i]).length + '/10</span></div><ul class="ck">' + SU.map((t, i) => '<li><label class="chk"><input type="checkbox" data-act="rdySetup" data-i="' + i + '"' + (su[i] ? ' checked' : '') + '> ' + esc(t) + '</label></li>').join('') + '</ul><p class="small muted">จาก PROMPT1 §10 · ตาราง Master Program อยู่ที่ <a href="#msc-uni">MSc Prep</a></p></section>';
+    h += '<section class="card"><h2>ที่เกี่ยวข้อง</h2><div class="row wrap"><button class="btn" data-go="jobs">Job Tracker</button><button class="btn" data-go="resume">Resume & ATS</button><button class="btn" data-go="projects">Projects</button><button class="btn" data-go="interview">ฝึกสัมภาษณ์</button><button class="btn" data-go="comm">ฝึกสื่อสาร</button><button class="btn" data-go="certs">ใบรับรอง</button><button class="btn" data-go="offers">เทียบข้อเสนองาน</button></div></section>';
     return h;
   };
-  A.navOf.ready = 'interview'; A.navOf.projects = 'interview';
+  A.navOf.ready = 'interview';
+  A.acts.rdySetup = (el) => { const r = D().readiness; r.setup = Object.assign({}, r.setup || {}, { [el.dataset.i]: el.checked ? new Date().toISOString() : '' }); A.save('readiness'); A.rerender(); }; A.navOf.projects = 'interview';
   A.acts.rdyEdit = (el) => {
     const k = el.dataset.k; const r = rec(k);
     A.sheet('<form id="rdForm" class="form"><h2>' + esc(el.dataset.t) + '</h2><fieldset class="opts"><legend>สถานะ</legend>' + ST.map((s) => '<label class="chk"><input type="radio" name="rd-s" value="' + s[0] + '"' + (s[0] === r.st ? ' checked' : '') + '> ' + s[1] + '</label>').join('') + '</fieldset>' + A.field('rd-e', 'หลักฐาน (ลิงก์ GitHub, ไฟล์, ผลงาน) ต้องมีถ้าเลือก Verified', r.evidence) + A.field('rd-n', 'หมายเหตุ', r.note, 2)

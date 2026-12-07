@@ -20,7 +20,8 @@
        Additive only: no existing field is renamed or removed. */
     tracker: {}, subjects: [], cweeks: {}, deliverables: [], prioLog: [],
     /* v3.1 (still schema 4, new empty collections only): exam error log, career readiness, EGAT applications + interview log, projects */
-    errlog: [], readiness: {}, egat: [], egatLog: [], projects: []
+    errlog: [], readiness: {}, egat: [], egatLog: [], projects: [],
+    msc: {}, comm: [], offers: [], certs: []
   };
 
   let db = null;

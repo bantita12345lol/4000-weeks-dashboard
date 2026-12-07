@@ -37,7 +37,7 @@
       h += '<h2 class="sec">' + esc(g) + '</h2><div class="list">' + list.map((s) => {
         const wk = S.hours(s.id, from, to); const tot = S.hours(s.id); const goal = s.goalId ? L.goal(s.goalId) : null;
         return '<div class="li subj' + (s.active === false ? ' off' : '') + '"><div class="row between"><b>' + esc(s.name) + '</b><span class="pill">' + esc(s.priority || 'กลาง') + '</span></div><small>สัปดาห์นี้ ' + TR.h(wk) + ' · รวม ' + TR.h(tot) + (s.plannedH ? ' · เป้า ' + esc(s.plannedH) + ' ชม.' : '') + (goal ? ' · เป้าหมาย: ' + esc(goal.name) : '') + (s.active === false ? ' · ปิดใช้งาน' : '') + '</small>'
-          + '<div class="row wrap"><button class="btn sm" data-act="subStart" data-id="' + esc(s.id) + '">▶ เริ่มจับเวลา</button>' + (s.route ? '<button class="btn sm ghost" data-go="' + esc(s.route) + '">เปิดหลักสูตร</button>' : '') + '<button class="btn sm ghost" data-act="subEdit" data-id="' + esc(s.id) + '">แก้ไข</button></div></div>';
+          + '<div class="row wrap"><button class="btn sm" data-act="subStart" data-id="' + esc(s.id) + '">▶ เริ่มจับเวลา</button>' + (s.route ? '<button class="btn sm ghost" data-go="' + esc(s.route) + '">เปิดหลักสูตร</button>' : '<button class="btn sm ghost" data-go="cur-' + esc(s.id) + '">หลักสูตรรายสัปดาห์' + (A.CW && A.CW.plan(s.id).length ? ' (W' + A.CW.current(s.id) + ')' : '') + '</button>') + '<button class="btn sm ghost" data-act="subEdit" data-id="' + esc(s.id) + '">แก้ไข</button></div></div>';
       }).join('') + '</div>';
     });
     if (!S.all().length) h += '<section class="card"><p class="muted">ยังไม่มีวิชา</p></section>';
