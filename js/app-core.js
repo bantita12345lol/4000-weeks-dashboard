@@ -336,6 +336,7 @@
     let g = '';
     const ticks = opt.ticks || [ymin, (ymin + ymax) / 2, ymax];
     ticks.forEach((t) => { g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" class="grid"/><text x="' + (L - 6) + '" y="' + (Y(t) + 4) + '" class="axis" text-anchor="end">' + t + '</text>'; });
+    (opt.refs || []).forEach((r) => { g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(r.v) + '" y2="' + Y(r.v) + '" class="ref ' + (r.cls || '') + '"/><text x="' + (W - R) + '" y="' + (Y(r.v) - 3) + '" class="axis" text-anchor="end">' + esc(r.label || String(r.v)) + '</text>'; });
     const every = Math.ceil(n / 6);
     xs.forEach((lb, i) => { if (i % every === 0 || i === n - 1) g += '<text x="' + X(i) + '" y="' + (H - 8) + '" class="axis" text-anchor="middle">' + esc(lb) + '</text>'; });
     series.forEach((s, si) => {
@@ -345,7 +346,7 @@
       pts.forEach((p, i) => { g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i === pts.length - 1 ? 4 : 2.5) + '" class="pt s' + si + '"/>'; });
     });
     const legend = series.map((s, si) => '<span class="lg"><i class="sw s' + si + '"></i>' + esc(s.name) + '</span>').join('');
-    return '<figure class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opt.title || 'กราฟ') + '">' + g + '</svg>' + (series.length > 1 || opt.legend ? '<figcaption>' + legend + '</figcaption>' : '') + '</figure>';
+    return '<figure class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opt.title || 'กราฟ') + '">' + g + '</svg>' + (series.length > 1 || opt.legend ? '<figcaption>' + legend + ((opt.refs || []).length ? '<span class="lg"><i class="sw ref"></i>เส้นประ = เป้า</span>' : '') + '</figcaption>' : '') + '</figure>';
   };
   A.radar = (axes, sets, max) => {
     max = max || 5; const S = 300, c = S / 2, r = 100, n = axes.length;

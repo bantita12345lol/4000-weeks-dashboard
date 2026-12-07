@@ -18,7 +18,9 @@
     planner: {}, reflections: [], journals: [], weekGoals: [], yearReviews: {}, life: {}, resume: {},
     /* schema 4: 56-week tracker (14 phases), subject registry, curriculum weeks, phase deliverables, priority override log.
        Additive only: no existing field is renamed or removed. */
-    tracker: {}, subjects: [], cweeks: {}, deliverables: [], prioLog: []
+    tracker: {}, subjects: [], cweeks: {}, deliverables: [], prioLog: [],
+    /* v3.1 (still schema 4, new empty collections only): exam error log, career readiness, EGAT applications + interview log, projects */
+    errlog: [], readiness: {}, egat: [], egatLog: [], projects: []
   };
 
   let db = null;
