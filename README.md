@@ -1,4 +1,4 @@
-# IE Career Lab · Life OS (v2.6.0)
+# IE Career Lab · Life OS (v3.0.0)
 
 แอปเดียวรวม: Life OS 2027–2028 (Vision Board, เป้าหมาย, Planner, นิสัย, Reflection, แผนออกกำลังกาย), Time Tracker แบบ 4,000 Weeks (จับเวลา, Time Blocks, Where did my hours go?, Year in Review), เรียนรู้ IE / PLC / Automotive / Compressor / ภาษาญี่ปุ่นและอังกฤษ, ฝึกสัมภาษณ์, Resume & ATS, Portfolio 4 โปรเจกต์
 
@@ -30,6 +30,13 @@ js/claude28.js      ฝึกใช้ Claude 28 วัน
 js/pbi.js           Power BI + คลัง DAX
 js/content-pbi2.js  Power BI ทีละขั้น: บท 0, 9–11, ทำทีละคลิก, กรณีศึกษา MTTR / MTBF
 js/pbi-lab.js       หน้า Power BI ทีละขั้น (#pbilab)
+js/tracker-seed.js  ข้อมูลตั้งต้นแผน 56 สัปดาห์ / 14 Phase (7 ธ.ค. 2569 – 2 ม.ค. 2571)
+js/tracker-core.js  ปฏิทินสัปดาห์/Phase, ชั่วโมงจริงจาก Time Tracker, Pace Engine
+js/subjects.js      ทะเบียนวิชา (#subjects)
+js/priority.js      Priority Engine + Next Best Action
+js/view-today.js    หน้าวันนี้ (#home) · Vision Board เดิมอยู่ที่ #vision
+js/view-week.js     สัปดาห์ (#wk, #wk-1..56)
+js/view-phase.js    14 Phase (#phase, #phase-1..14)
 js/nav.js           เมนูย่อย
 legacy/index.html   4,000 Weeks เวอร์ชันเดิม
 icons/
@@ -50,6 +57,7 @@ Safari → เปิดลิงก์ → ปุ่มแชร์ → "เพ�
 ## ข้อมูลและการย้ายเครื่อง
 - ข้อมูลอยู่ใน IndexedDB ของเบราว์เซอร์นั้น บันทึกอัตโนมัติ ไม่ Sync ข้ามอุปกรณ์
 - ย้ายข้อมูล: เมนู → ข้อมูลและสำรอง → ดาวน์โหลด JSON → ที่เครื่องใหม่ Import → Merge หรือ Replace All
+- ก่อนอัปเดตโครงสร้างข้อมูล แอปสำรองข้อมูลทั้งหมดไว้ใน IndexedDB (store `backups`, 2 ชุดล่าสุด) กู้คืนได้ที่ ข้อมูลและสำรอง → Backup อัตโนมัติ
 - ไฟล์ Backup เก็บ `schema` ไว้ เวอร์ชันใหม่จะ migrate ข้อมูลเก่าให้อัตโนมัติ (`Store.migrate` ใน js/store.js)
 - ข้อมูลใน Claude Artifact และในเว็บ GitHub Pages แยกกันคนละที่ ใช้ Export/Import ย้าย
 

@@ -60,7 +60,7 @@
       if (!(await A.ask('มีตัวจับเวลา <b>' + esc(t.activity) + '</b> กำลังทำงานอยู่ (' + L.clock(L.elapsed(t)) + ')<br>หยุดและบันทึกอันเดิมก่อนเริ่ม <b>' + esc(o.activity) + '</b>?', 'บันทึกแล้วเริ่มใหม่'))) return false;
       await L.stopTimer(true);
     }
-    D().timer.active = { id: uid(), activity: o.activity, cat: o.cat, goalId: o.goalId || '', note: o.note || '', segs: [], run: Date.now(), started: Date.now() };
+    D().timer.active = { id: uid(), activity: o.activity, cat: o.cat, goalId: o.goalId || '', subjectId: o.subjectId || '', taskId: o.taskId || '', note: o.note || '', segs: [], run: Date.now(), started: Date.now() };
     A.save('timer'); await window.Store.flush(); L.tickChip(); return true;
   };
   L.pause = () => { const t = L.timer(); if (!t || !t.run) return; t.segs.push({ s: t.run, e: Date.now() }); t.run = null; A.save('timer'); window.Store.flush(); };
@@ -71,7 +71,7 @@
     const total = segs.reduce((a, g) => a + (g.e - g.s), 0);
     if (!silent && total < 60000 && !(await A.ask('จับเวลาไปไม่ถึง 1 นาที (' + L.clock(total) + ') ยังต้องการบันทึกหรือไม่?', 'บันทึก'))) return;
     const now = new Date().toISOString();
-    segs.filter((g) => g.e - g.s >= 1000).forEach((g) => D().time.push({ id: uid(), s: g.s, e: g.e, activity: t.activity, cat: t.cat, goalId: t.goalId, note: t.note, src: 'timer', createdAt: now, updatedAt: now }));
+    segs.filter((g) => g.e - g.s >= 1000).forEach((g) => D().time.push({ id: uid(), s: g.s, e: g.e, activity: t.activity, cat: t.cat, goalId: t.goalId, subjectId: t.subjectId || '', taskId: t.taskId || '', note: t.note, src: 'timer', createdAt: now, updatedAt: now }));
     D().timer.active = null; A.save('timer', 'time'); await window.Store.flush(); L.tickChip();
     if (!silent) A.toast('บันทึก ' + L.fmtDur(total) + ' ลง Time Tracker แล้ว' + (segs.length > 1 ? ' (' + segs.length + ' ช่วง ไม่รวมเวลาที่หยุดพัก)' : ''));
   };

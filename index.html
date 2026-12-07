@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="IE Lab">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=2.6.0">
-<script>window.APP_VERSION='2.6.0';</script>
+<link rel="stylesheet" href="css/style.css?v=3.0.0">
+<script>window.APP_VERSION='3.0.0';</script>
 </head>
 <body>
 <div id="updateBar" class="banner" hidden>มีเวอร์ชันใหม่ของแอป ข้อมูลของคุณจะไม่หาย <button type="button">อัปเดตตอนนี้</button></div>
@@ -23,17 +23,19 @@
 <header class="top"><div class="top-in"><a class="brand" href="#home"><i aria-hidden="true"></i>IE Career Lab</a><button id="timerChip" class="chip tchip" data-go="time" hidden></button><span id="saveChip" class="chip save" role="status" aria-live="polite">กำลังโหลด…</span><button class="iconbtn" data-go="more" aria-label="เมนูทั้งหมด"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
 <div class="layout">
 <nav class="nav" aria-label="เมนูหลัก">
-<a href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>หน้าแรก</a>
-<a href="#planner" data-nav="planner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14l2 2 4-4"/></svg>แผนวันนี้</a>
-<a href="#time" data-nav="time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>เวลา</a>
-<a href="#today" data-nav="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l9-3 9 3-9 3z"/><path d="M7 8v6c3 2 7 2 10 0V8"/></svg>เรียนรู้</a>
-<a href="#interview" data-nav="interview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>อาชีพ</a>
+<a href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>วันนี้</a>
+<a href="#wk" data-nav="wk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 14h2M12 14h2M16 14h2M8 3v4M16 3v4"/></svg>สัปดาห์</a>
+<a href="#phase" data-nav="phase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-5H4zM10 18h4V9h-4zM16 18h4V5h-4z"/></svg>Phase</a>
+<a href="#analytics" data-nav="time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9"/><path d="M20 15A9 9 0 1 1 9 3.5"/></svg>วิเคราะห์</a>
+<a class="x" href="#planner" data-nav="planner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14l2 2 4-4"/></svg>แผนวันนี้</a>
+<a class="x" href="#time" data-nav="time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>เวลา</a>
+<a class="x" href="#today" data-nav="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l9-3 9 3-9 3z"/><path d="M7 8v6c3 2 7 2 10 0V8"/></svg>เรียนรู้</a>
+<a class="x" href="#interview" data-nav="interview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>อาชีพ</a>
 <a href="#goals" data-nav="goals" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg>เป้าหมาย</a>
 <a href="#habits" data-nav="habits" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>นิสัย</a>
-<a href="#analytics" data-nav="analytics" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9"/><path d="M20 15A9 9 0 1 1 9 3.5"/></svg>วิเคราะห์เวลา</a>
 <a href="#reflect" data-nav="reflect" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>ทบทวนตัวเอง</a>
 <a href="#resume" data-nav="resume" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>Resume & ATS</a>
-<a href="#more" data-nav="more" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>เมนูทั้งหมด</a>
+<a href="#more" data-nav="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>เพิ่มเติม</a>
 </nav>
 <main id="view" tabindex="-1"></main>
 </div>
@@ -42,36 +44,43 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <noscript>ต้องเปิด JavaScript เพื่อใช้งานแอปนี้</noscript>
-<script src="js/content-ie.js?v=2.6.0"></script>
-<script src="js/content-ie2.js?v=2.6.0"></script>
-<script src="js/content-plc.js?v=2.6.0"></script>
-<script src="js/content-auto.js?v=2.6.0"></script>
-<script src="js/content-lang.js?v=2.6.0"></script>
-<script src="js/content-ai.js?v=2.6.0"></script>
-<script src="js/content-iemap.js?v=2.6.0"></script>
-<script src="js/content-frm.js?v=2.6.0"></script>
-<script src="js/content-pbi.js?v=2.6.0"></script>
-<script src="js/content-pbi2.js?v=2.6.0"></script>
-<script src="js/content-interview.js?v=2.6.0"></script>
-<script src="js/content-workout.js?v=2.6.0"></script>
-<script src="js/store.js?v=2.6.0"></script>
-<script src="js/app-core.js?v=2.6.0"></script>
-<script src="js/app-learn.js?v=2.6.0"></script>
-<script src="js/learn-loop.js?v=2.6.0"></script>
-<script src="js/app-career.js?v=2.6.0"></script>
-<script src="js/plc-lab.js?v=2.6.0"></script>
-<script src="js/life-core.js?v=2.6.0"></script>
-<script src="js/life-time.js?v=2.6.0"></script>
-<script src="js/life-os.js?v=2.6.0"></script>
-<script src="js/career-resume.js?v=2.6.0"></script>
-<script src="js/portfolio.js?v=2.6.0"></script>
-<script src="js/ai-week.js?v=2.6.0"></script>
-<script src="js/ie-map.js?v=2.6.0"></script>
-<script src="js/frm-week.js?v=2.6.0"></script>
-<script src="js/claude28.js?v=2.6.0"></script>
-<script src="js/pbi.js?v=2.6.0"></script>
-<script src="js/pbi-lab.js?v=2.6.0"></script>
-<script src="js/nav.js?v=2.6.0"></script>
-<script src="js/app-data.js?v=2.6.0"></script>
+<script src="js/content-ie.js?v=3.0.0"></script>
+<script src="js/content-ie2.js?v=3.0.0"></script>
+<script src="js/content-plc.js?v=3.0.0"></script>
+<script src="js/content-auto.js?v=3.0.0"></script>
+<script src="js/content-lang.js?v=3.0.0"></script>
+<script src="js/content-ai.js?v=3.0.0"></script>
+<script src="js/content-iemap.js?v=3.0.0"></script>
+<script src="js/content-frm.js?v=3.0.0"></script>
+<script src="js/content-pbi.js?v=3.0.0"></script>
+<script src="js/content-pbi2.js?v=3.0.0"></script>
+<script src="js/content-interview.js?v=3.0.0"></script>
+<script src="js/content-workout.js?v=3.0.0"></script>
+<script src="js/store.js?v=3.0.0"></script>
+<script src="js/app-core.js?v=3.0.0"></script>
+<script src="js/app-learn.js?v=3.0.0"></script>
+<script src="js/learn-loop.js?v=3.0.0"></script>
+<script src="js/app-career.js?v=3.0.0"></script>
+<script src="js/plc-lab.js?v=3.0.0"></script>
+<script src="js/life-core.js?v=3.0.0"></script>
+<script src="js/life-time.js?v=3.0.0"></script>
+<script src="js/life-os.js?v=3.0.0"></script>
+<script src="js/career-resume.js?v=3.0.0"></script>
+<script src="js/portfolio.js?v=3.0.0"></script>
+<script src="js/ai-week.js?v=3.0.0"></script>
+<script src="js/ie-map.js?v=3.0.0"></script>
+<script src="js/frm-week.js?v=3.0.0"></script>
+<script src="js/claude28.js?v=3.0.0"></script>
+<script src="js/pbi.js?v=3.0.0"></script>
+<script src="js/pbi-lab.js?v=3.0.0"></script>
+<script src="js/tracker-seed.js?v=3.0.0"></script>
+<script src="js/tracker-core.js?v=3.0.0"></script>
+<script src="js/subjects.js?v=3.0.0"></script>
+<script src="js/priority.js?v=3.0.0"></script>
+<script src="js/view-today.js?v=3.0.0"></script>
+<script src="js/view-week.js?v=3.0.0"></script>
+<script src="js/view-phase.js?v=3.0.0"></script>
+<script src="js/nav.js?v=3.0.0"></script>
+<script src="js/app-data.js?v=3.0.0"></script>
 </body>
 </html>
